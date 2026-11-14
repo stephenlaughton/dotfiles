@@ -137,3 +137,22 @@ eval "$(mise activate zsh)"
 eval "$(direnv hook zsh)"
 # Billie Claude account (Max), even inside folders where direnv selects the personal one
 alias claude-billie='env -u CLAUDE_CONFIG_DIR claude'
+# Life chat: personal Claude account, named m3-life-tick / m1-life-tick (tock comes from a handoff), Remote Control on.
+# No args: opens with the morning check-in. -q / --quick: skips it and just gets oriented.
+# Any other args (a prompt, --resume, ...) replace the prompt. In Rex, it also names the session
+# "life" and this pane after the chat, so the sidebar and `rex do agents` show it.
+life() {
+  local m=$(scutil --get LocalHostName | grep -oE 'M[0-9]+$' | tr 'A-Z' 'a-z')
+  m=${m:-mac}
+  local name="$m-life-tick"
+  if [[ "$1" == -q || "$1" == --quick ]]; then
+    set -- "Hi, new life chat. Skip the morning check-in. Get oriented quietly (what's running: rex do agents; what changed today: git log --since=today.00:00), tell me in two or three lines, then wait for me."
+  elif (( ! $# )); then
+    set -- 'Hi, new life chat. Give me my morning check-in.'
+  fi
+  if [[ -n "$REX_SESSION" && -n "$REX_BLOCK" ]]; then
+    rex session rename "$REX_SESSION" life >/dev/null 2>&1
+    rex block rename -s "$REX_SESSION" "$REX_BLOCK" "$name" >/dev/null 2>&1
+  fi
+  cd ~/Dev/github.com/stephenlaughton/life && CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude -n "$name" --remote-control "$name" "$@"
+}
