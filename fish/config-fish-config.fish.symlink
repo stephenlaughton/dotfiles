@@ -168,10 +168,9 @@ function life
     set -l m (scutil --get LocalHostName | string match -r 'M\d+$' | string lower)
     test -n "$m"; or set m mac
     set -l name $m-life-tick
-    if test (count $argv) -gt 0; and contains -- $argv[1] -q --quick
-        set argv "Hi, new life chat. Skip the morning check-in. Get oriented quietly (what's running: rex do agents; what changed today: git log --since=today.00:00), tell me in two or three lines, then wait for me."
-    else if test (count $argv) -eq 0
-        set argv 'Hi, new life chat. Give me my morning check-in.'
+    # No check-in unless he asks for one (2026-12-07); -q is the same, kept for old habits.
+    if test (count $argv) -eq 0; or contains -- $argv[1] -q --quick
+        set argv "Hi, new life chat. No check-in. Get oriented quietly (what's running: rex do agents; what changed today: git log --since=today.00:00), tell me in two or three lines, then wait for me."
     end
     if set -q REX_BLOCK
         rex session rename $REX_BLOCK life >/dev/null 2>&1
