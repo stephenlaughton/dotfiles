@@ -173,9 +173,9 @@ function life
     else if test (count $argv) -eq 0
         set argv 'Hi, new life chat. Give me my morning check-in.'
     end
-    if set -q REX_SESSION; and set -q REX_BLOCK
-        rex session rename $REX_SESSION life >/dev/null 2>&1
-        rex block rename -s $REX_SESSION $REX_BLOCK $name >/dev/null 2>&1
+    if set -q REX_BLOCK
+        rex session rename $REX_BLOCK life >/dev/null 2>&1
+        rex block rename $REX_BLOCK $name >/dev/null 2>&1
     end
     cd ~/Dev/github.com/stephenlaughton/life
     and env CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude -n $name --remote-control $name $argv

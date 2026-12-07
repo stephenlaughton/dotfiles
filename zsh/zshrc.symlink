@@ -150,9 +150,9 @@ life() {
   elif (( ! $# )); then
     set -- 'Hi, new life chat. Give me my morning check-in.'
   fi
-  if [[ -n "$REX_SESSION" && -n "$REX_BLOCK" ]]; then
-    rex session rename "$REX_SESSION" life >/dev/null 2>&1
-    rex block rename -s "$REX_SESSION" "$REX_BLOCK" "$name" >/dev/null 2>&1
+  if [[ -n "$REX_BLOCK" ]]; then
+    rex session rename "$REX_BLOCK" life >/dev/null 2>&1
+    rex block rename "$REX_BLOCK" "$name" >/dev/null 2>&1
   fi
   cd ~/Dev/github.com/stephenlaughton/life && CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude -n "$name" --remote-control "$name" "$@"
 }
