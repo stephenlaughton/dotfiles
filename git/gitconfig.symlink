@@ -102,9 +102,9 @@
     # push will only do the current branch, not all branches
 	default = simple
     autoSetupRemote = true
-[branch]
-    # set up 'git pull' to rebase instead of merge
-    autosetuprebase = always
+[pull]
+    # fast-forward only; if both sides moved, stop and let me merge
+    ff = only
 [apply]
     # do not warn about missing whitespace at EOF
     whitespace = nowarn
