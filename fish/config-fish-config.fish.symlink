@@ -179,28 +179,3 @@ function life
     cd ~/Dev/github.com/stephenlaughton/life
     and env CLAUDE_CONFIG_DIR=$HOME/.claude-personal claude -n $name --remote-control $name $argv
 end
-
-# Inbox (tools/inbox in the life repo): open the desktop app, which starts the
-# voice pipe and listener, then start the inbox chat. The chat's account comes
-# from inboxAccount in ~/.config/inbox/desktop.json. Added 2026-12-04.
-# In a Rex terminal the inbox chat starts right here, like `life` (his ask,
-# 2026-12-04), closing any other inbox chat; outside Rex it opens in a tab.
-function inbox --description 'Start Inbox: the desktop app and the inbox chat'
-    open -a Inbox
-    set -l args
-    if grep -q '"inboxAccount": *"billie"' ~/.config/inbox/desktop.json 2>/dev/null
-        set args account=billie
-    end
-    if not set -q REX_BLOCK
-        rex do inbox $args
-        return
-    end
-    set -l out (rex do inbox command=true $args --json | string collect)
-    or return
-    set -l name (printf '%s' $out | jq -r .name)
-    set -l cmd (printf '%s' $out | jq -j '.command | join("\u0000")' | string split0)
-    rex session rename $REX_BLOCK inbox >/dev/null 2>&1
-    rex block rename -s $REX_BLOCK $REX_BLOCK $name >/dev/null 2>&1
-    cd ~/Dev/github.com/stephenlaughton/life
-    and $cmd
-end
