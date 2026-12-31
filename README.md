@@ -43,7 +43,7 @@ Proto manages development tools with versions tracked in `proto/.prototools.syml
 ### Applications (via Homebrew Cask)
 - **Terminal**: Ghostty (GPU-accelerated terminal)
 - **Development**: Visual Studio Code, Android Studio, Linear, Insomnia
-- **Productivity**: Raycast (Alfred/Spotlight replacement + window management), Notion
+- **Productivity**: Switchblade (launcher + window management), Notion
 - **Browsers**: Google Chrome, Firefox, Responsively
 - **Design**: Figma
 - **Utilities**:

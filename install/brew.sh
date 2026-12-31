@@ -26,8 +26,7 @@ brew install gh          # GitHub CLI
 
 # apps
 brew install --cask 1password
-# brew install --cask alfred  # Replaced by Raycast
-brew install --cask raycast       # Alfred/Spotlight replacement + window management
+brew install --cask anomalyco/tap/switchblade  # Launcher + window management (replaced Raycast)
 # brew install --cask altair-graphql-client
 brew install --cask android-studio
 brew install --cask appcleaner
